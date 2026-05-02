@@ -59,7 +59,7 @@ umount /mnt # umount /mnt for formal mount
 mount -t btrfs -o subvol=/@,compress=zstd /dev/<root_partition_name> /mnt # mount root partition
 mount --mkdir -t btrfs -o subvol=/@home,compress=zstd /dev/<root_partition_name>  /mnt/home # mount home partition
 mount --mkdir -t btrfs -o subvol=/@swap,compress=zstd /dev/<root_partition_name> /mnt/swap # mount swap partition
-mount /dev/<efi_partition_name> /mnt/boot # mount efi partition
+mount --mkdir /dev/<efi_partition_name> /mnt/boot # mount efi partition
 btrfs filesystem mkswapfile --size 4g --uuid clear /mnt/swap/swapfile # create a 4GB swapfile
 swapon /mnt/swap/swapfile # enable swapfile
 df -h # check mount status
@@ -80,9 +80,9 @@ arch-chroot /mnt # enter system
 ```
 ## Setup Timezone
 ```bash
-timedatectl set-timezone Asia/Shanghai # cn timezone
+timedatectl set-timezone Asia/Shanghai # set timezone
 hwclock --systohc # adjustment time error
-ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime # same as the first command, alternative
+ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime # setup localtime 
 ```
 ## Local Settings
 ```bash
@@ -97,7 +97,7 @@ echo '<hostname>' >  /etc/hostname # setup a hostname you like
 ```bash
 mkdir /etc/cmdline.d # for kernel read params
 echo 'root=UUID=<your_root_partition_UUID> rw rootflags=subvolid=256 quiet' > /etc/cmdline.d/root.conf # tell kernel where is root mount point
-echo 'nowatchdog' > /etc/cmdline.d/watchdog.conf # disable watchdog
+echo 'nowatchdog ' > /etc/cmdline.d/watchdog.conf # disable watchdog
 echo 'modprobe.blacklist=sp5100_tco' >> /etc/cmdline.d/watchdog.conf # amd cpu alternative
 echo 'modprobe.blacklist=iTCO_wdt' >> /etc/cmdline.d/watchdog.conf # intel cpu alternative
 ```
@@ -112,8 +112,8 @@ Optionally, comment out PRESET_image= to avoid storing a redundant initramfs-*.i
 Optionally, add or un-comment the --splash parameter to each PRESET_options= line for which you want to add a splash image
 - build the UKIs
 ```bash
-mkdir -p esp/EFI/Linux
-mkinitcpio -p linux
+mkdir -p esp/EFI/Linux # for uki files
+mkinitcpio -p <linux-name> # generate uki from preset 
 ```
 - setup directly boot from UKI
 ```bash
