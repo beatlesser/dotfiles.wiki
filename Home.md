@@ -126,7 +126,7 @@ efibootmgr --create --disk /dev/<disk_name> --part <partition_number> --label "<
 ```bash
 systemctl enable NetworkManager # enable network
 ```
-## End
+## Exit System and Reboot
 ```bash
 exit # exit system
 reboot # reboot computer
