@@ -63,6 +63,7 @@ mount --mkdir /dev/<efi_partition_name> /mnt/boot # mount efi partition
 btrfs filesystem mkswapfile --size 4g --uuid clear /mnt/swap/swapfile # create a 4GB swapfile
 swapon /mnt/swap/swapfile # enable swapfile
 df -h # check mount status
+free -h #check swapfile status
 ```
 ## System Installation
 ```bash
