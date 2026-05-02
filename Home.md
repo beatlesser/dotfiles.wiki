@@ -70,7 +70,7 @@ pacstrap -K /mnt base base-devel linux linux-firmware btrfs-progs networkmanager
 pacstrap /mnt amd-ucode # amd cpu alternative
 pacstrap /mnt intel-ucode # intel cpu alternative
 ```
-## Generate fstab
+## Generate Fstab
 ```bash
 genfstab -U /mnt > /mnt/etc/fstab
 ```
