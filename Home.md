@@ -97,7 +97,7 @@ passwd # setup password of root user
 - setup kernel params
 ```bash
 mkdir /etc/cmdline.d # for kernel read params
-echo 'root=UUID=<your_root_partition_UUID> rw quiet' > /etc/cmdline.d/root.conf # tell kernel where is root mount point
+echo 'root=UUID=<your_root_partition_UUID> rw rootflags=subvolid=256 quiet' > /etc/cmdline.d/root.conf # tell kernel where is root mount point
 echo 'nowatchdog' > /etc/cmdline.d/watchdog.conf # disable watchdog
 echo 'modprobe.blacklist=sp5100_tco' >> /etc/cmdline.d/watchdog.conf # amd cpu alternative
 echo 'modprobe.blacklist=iTCO_wdt' >> /etc/cmdline.d/watchdog.conf # intel cpu alternative
