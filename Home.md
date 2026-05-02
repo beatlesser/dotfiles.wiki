@@ -84,13 +84,12 @@ timedatectl set-timezone Asia/Shanghai # cn timezone
 hwclock --systohc # adjustment time error
 ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime # same as the first command, alternative
 ```
-## Locale Settings
+## Local Settings
 ```bash
 nvim /etc/locale.gen # find en_US.UTF-8 and zh_CN.UTF-8, uncomment them
 locale-gen # generate locale
 echo 'LANG=en_US.UTF-8' > /etc/locale.conf # setup system language
 echo '<hostname>' >  /etc/hostname # setup a hostname you like
-passwd # setup password of root user
 ```
 ## Install Bootloader
 1. UKI
@@ -125,8 +124,9 @@ efibootmgr --create --disk /dev/<disk_name> --part <partition_number> --label "<
 ```bash
 systemctl enable NetworkManager # enable network
 ```
-## Exit System And Reboot
+## In The End
 ```bash
+passwd # setup password of root user
 exit # exit system
 reboot # reboot computer
 ```
