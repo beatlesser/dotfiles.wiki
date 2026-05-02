@@ -111,7 +111,6 @@ Un-comment (i.e. remove #) the PRESET_uki= parameter for each item in PRESETS=
 Optionally, comment out PRESET_image= to avoid storing a redundant initramfs-*.img file
 
 Optionally, add or un-comment the --splash parameter to each PRESET_options= line for which you want to add a splash image
-
 - build the UKIs
 ```bash
 mkdir -p esp/EFI/Linux
