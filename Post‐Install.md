@@ -51,9 +51,9 @@ sudo pacman -S ttf-jetbrains-mono-nerd ttf-maplemono-nf-cn ttf-lxgw-wenkai-scree
 ```
 ## Audio And Video
 ```bash
-sudo pacman -S sof-firmware # firmware
-sudo pacman -S pipewire wireplumber # service
-systemctl --user enable --now pipewire wireplumber # start audio and video service
+sudo pacman -S sof-firmware alsa-ucm-conf alsa-firmware # firmware and config
+sudo pacman -S pipewire wireplumber pipewire-pulse pipewire-alsa pipewire-jack # service and backward layer
+systemctl --user enable --now pipewire pipewire-pulse wireplumber # start audio and video service
 ```
 ## PowerManager
 ```bash
