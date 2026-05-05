@@ -62,7 +62,7 @@ sudo systemctl enable --now power-profiles-daemon # start service
 ```
 ## Bluetooth
 ```bash
-sudo pacman -S bluez # manage bluetooth
+sudo pacman -S bluez bluez-utils blueman # manage bluetooth
 sudo systemctl enable --now bluetooth # start service
 ```
 ## Input Method
