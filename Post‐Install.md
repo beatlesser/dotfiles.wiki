@@ -73,7 +73,7 @@ sudo pacman -S fcitx5-rime rime-ice-git
 ```
 - Configuration
 ```bash
-vim ~/.local/share/fcitx5/rime/default.custom.yaml
+nvim ~/.local/share/fcitx5/rime/default.custom.yaml
 ```
 default.custom.yaml:
 ```yaml
